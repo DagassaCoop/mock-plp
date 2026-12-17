@@ -15,16 +15,19 @@ export function ProductGrid({ items, columns, busy }: ProductGridProps) {
 
   return (
     <ul
+      id="products"
+      tabIndex={-1}
       role="list"
       aria-busy={busy}
       style={style}
-      className="grid grid-cols-[repeat(var(--columns),minmax(0,1fr))] gap-3 md:gap-4 lg:gap-6"
+      className="grid grid-cols-[repeat(var(--columns),minmax(0,1fr))] gap-3 outline-none md:gap-4 lg:gap-6"
     >
-      {items.map((item) =>
+      {items.map((item, index) =>
         item.kind === 'product' ? (
-          <li key={item.key}>
+          <li key={item.key} className="h-full">
             <ProductTile
               product={item.product}
+              priority={index < columns}
               actions={<AddToCartButton productTitle={item.product.title} />}
             />
           </li>
