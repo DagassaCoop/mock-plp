@@ -1,6 +1,6 @@
 # 04. Category filter
 
-Status: planned
+Status: done (browser demo pending)
 Spec: FR-2.1, FR-2.2
 Depends on: 02, 03
 Docs: TECH §4.4, §4.5 · DESIGN §7 (Category filter), §8

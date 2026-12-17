@@ -1,6 +1,6 @@
 # 07. UI states and accessibility pass
 
-Status: planned
+Status: done (browser demo pending)
 Spec: QR-1, QR-2 (plus the DESIGN §8 accessibility checklist)
 Depends on: 03, 04, 05, 06
 Docs: TECH §4.8 · DESIGN §7 (States), §8, §9, §10

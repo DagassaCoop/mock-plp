@@ -8,12 +8,12 @@ Timebox: 45 min target / 60 min max (including demo).
 - [x] M0. Project context docs (SPEC, TECH, DESIGN, PROGRESS, features/)
 - [x] M1. [01 Project foundation](./features/01-project-foundation.md)
 - [x] M2. [02 Products API (Route Handler)](./features/02-products-api.md)
-- [ ] M3. [03 Product grid and tiles](./features/03-product-grid-and-tiles.md)
-- [ ] M4. [04 Category filter](./features/04-category-filter.md)
-- [ ] M5. [05 Infinite scroll](./features/05-infinite-scroll.md)
-- [ ] M6. [06 Rich grid content](./features/06-rich-grid-content.md)
-- [ ] M7. [07 UI states and accessibility](./features/07-ui-states-and-accessibility.md)
-- [ ] M8. README (setup, architecture, decisions, AI workflow) + demo walk-through of the SPEC checklist
+- [x] M3. [03 Product grid and tiles](./features/03-product-grid-and-tiles.md)
+- [x] M4. [04 Category filter](./features/04-category-filter.md)
+- [x] M5. [05 Infinite scroll](./features/05-infinite-scroll.md)
+- [x] M6. [06 Rich grid content](./features/06-rich-grid-content.md)
+- [x] M7. [07 UI states and accessibility](./features/07-ui-states-and-accessibility.md)
+- [ ] M8. README (setup, architecture, decisions, AI workflow) + demo walk-through of the SPEC checklist (README done; browser demo pending)
 
 ## Execution plan (session `session/2026-12-17-plp`)
 
@@ -60,7 +60,11 @@ Timebox: 45 min target / 60 min max (including demo).
 
 - 2026-12-17: Wave 0 done (base `331866d`): scaffold, shared/ui, query client, typed skeletons and public APIs for all slices; tsc, lint, build pass. Wave 1 tracks A/B/C started in parallel worktrees.
 - 2026-12-17: Wave 1: tracks A (data) and C (grid, filter) reviewed and merged (`a719610`, `68c7a7d`); track B sent back for two fixes (Next 16 image loading, label in name). Shared `Button` moved onto Base UI (`d4182c3`).
+- 2026-12-17: Track B merged after fixes. Wave 2: integration (server prefetch + HydrationBoundary, catalog states, announcements, skip link) and README merged. Smoke test on `next start`: API pagination (20 unique ids, 400s), SSR HTML has the first page, the banner and the filtered list. tsc, lint, build pass.
 
 ## Known issues / follow-ups
 
-- (none yet)
+- Browser checks not yet run (feature scenarios 03–07, DESIGN §10: VoiceOver, Lighthouse/axe, 320–1440 px, reduced motion). To be done in the demo.
+- On desktop the server renders 2 columns, so the banner first lands after 4 products and moves after hydration (accepted first-paint shift, TECH §7).
+- The "All N products shown" announcement fires only when more than one page was loaded; single-page categories announce the filter result only.
+- `next dev` generates an untracked `AGENTS.md` in the repo root; it is not committed. Consider adding it to `.gitignore`.

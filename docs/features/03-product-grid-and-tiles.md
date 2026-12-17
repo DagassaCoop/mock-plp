@@ -1,6 +1,6 @@
 # 03. Product grid and tiles
 
-Status: planned
+Status: done (browser demo pending)
 Spec: FR-1.1, FR-1.2, FR-1.3, QR-2, QR-4
 Depends on: 01, 02
 Docs: TECH §4.3, §4.7 (columns), §5 · DESIGN §4, §6, §7 (tile, Add to Cart)

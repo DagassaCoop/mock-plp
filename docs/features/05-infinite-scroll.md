@@ -1,6 +1,6 @@
 # 05. Infinite scroll
 
-Status: planned
+Status: done (browser demo pending)
 Spec: FR-3.1, FR-3.2, FR-3.3, QR-4
 Depends on: 02, 03, 04
 Docs: TECH §4.4, §4.6 · DESIGN §7 (States), §8 (focus and announcements)

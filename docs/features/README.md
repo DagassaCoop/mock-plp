@@ -37,8 +37,8 @@ Listed in build order. Work runs in parallel waves (TECH §8): Wave 0 = 01 + ske
 |---|---|---|---|---|---|
 | 01 | [Project foundation](./01-project-foundation.md) | root `app/`, `src/app`, `src/shared` | QR-2, QR-3 | — | done |
 | 02 | [Products API (Route Handler)](./02-products-api.md) | `shared/api`, `entities/product`, `entities/category`, `app/api/products` | FR-3.2, FR-3.3, QR-4 | 01 | done |
-| 03 | [Product grid and tiles](./03-product-grid-and-tiles.md) | `entities/product`, `features/add-to-cart`, `widgets/product-catalog`, `views/product-listing` | FR-1 | 01, 02 | planned |
-| 04 | [Category filter](./04-category-filter.md) | `features/filter-by-category` | FR-2 | 02, 03 | planned |
-| 05 | [Infinite scroll](./05-infinite-scroll.md) | `shared/lib`, `entities/product`, `widgets/product-catalog` | FR-3 | 02–04 | planned |
-| 06 | [Rich grid content](./06-rich-grid-content.md) | `entities/rich-content`, `widgets/product-catalog`, `views/product-listing/config` | FR-4 | 03–05 | planned |
-| 07 | [UI states and accessibility](./07-ui-states-and-accessibility.md) | `shared/ui`, `widgets/product-catalog` | QR-1, QR-2 | 03–06 | planned |
+| 03 | [Product grid and tiles](./03-product-grid-and-tiles.md) | `entities/product`, `features/add-to-cart`, `widgets/product-catalog`, `views/product-listing` | FR-1 | 01, 02 | done |
+| 04 | [Category filter](./04-category-filter.md) | `features/filter-by-category` | FR-2 | 02, 03 | done |
+| 05 | [Infinite scroll](./05-infinite-scroll.md) | `shared/lib`, `entities/product`, `widgets/product-catalog` | FR-3 | 02–04 | done |
+| 06 | [Rich grid content](./06-rich-grid-content.md) | `entities/rich-content`, `widgets/product-catalog`, `views/product-listing/config` | FR-4 | 03–05 | done |
+| 07 | [UI states and accessibility](./07-ui-states-and-accessibility.md) | `shared/ui`, `widgets/product-catalog` | QR-1, QR-2 | 03–06 | done |

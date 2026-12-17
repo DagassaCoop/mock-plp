@@ -1,6 +1,6 @@
 # 06. Rich grid content (config-driven promo banner)
 
-Status: planned
+Status: done (browser demo pending)
 Spec: FR-4.1 – FR-4.6
 Depends on: 03, 04, 05
 Docs: TECH §4.7 · DESIGN §7 (Promo banner)
