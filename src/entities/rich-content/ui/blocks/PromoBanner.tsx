@@ -11,7 +11,7 @@ export function PromoBanner({ title, text, ctaLabel }: PromoBannerProps) {
       className="flex flex-col gap-4 rounded-xl bg-primary-subtle p-6 md:flex-row md:items-center md:justify-between md:p-8"
     >
       <div>
-        <h2 id={titleId} className="text-xl font-bold md:text-2xl">
+        <h2 id={titleId} className="text-xl font-bold text-fg md:text-2xl">
           {title}
         </h2>
         <p className="text-fg">{text}</p>
