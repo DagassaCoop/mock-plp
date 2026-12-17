@@ -6,7 +6,7 @@ Timebox: 45 min target / 60 min max (including demo).
 ## Milestones
 
 - [x] M0. Project context docs (SPEC, TECH, DESIGN, PROGRESS, features/)
-- [ ] M1. [01 Project foundation](./features/01-project-foundation.md)
+- [x] M1. [01 Project foundation](./features/01-project-foundation.md)
 - [ ] M2. [02 Products API (Route Handler)](./features/02-products-api.md)
 - [ ] M3. [03 Product grid and tiles](./features/03-product-grid-and-tiles.md)
 - [ ] M4. [04 Category filter](./features/04-category-filter.md)
@@ -55,6 +55,8 @@ Timebox: 45 min target / 60 min max (including demo).
 - 2026-12-17: Added `.claude/agents/tech-lead.md` and `.claude/agents/executor.md` (orchestrator + executor workflow).
 - 2026-12-17: TECH §4.9: TanStack Query SSR rules (server prefetch of the first page + HydrationBoundary, client takes over). Checked TanStack Query and nuqs docs.
 - 2026-12-17: Session 1 (`session/2026-12-17-plp`). Planned parallel waves (TECH §8); D11–D15 (the SSR prefetch decision renumbered to D16). Merging tracks is the tech lead's job; Wave 0 builds working skeletons instead of throwing stubs.
+
+- 2026-12-17: Wave 0 done (base `331866d`): scaffold, shared/ui, query client, typed skeletons and public APIs for all slices; tsc, lint, build pass. Wave 1 tracks A/B/C started in parallel worktrees.
 
 ## Known issues / follow-ups
 
