@@ -43,3 +43,4 @@ Listed in build order. Work runs in parallel waves (TECH §8): Wave 0 = 01 + ske
 | 06 | [Rich grid content](./06-rich-grid-content.md) | `entities/rich-content`, `widgets/product-catalog`, `views/product-listing/config` | FR-4 | 03–05 | done |
 | 07 | [UI states and accessibility](./07-ui-states-and-accessibility.md) | `shared/ui`, `widgets/product-catalog` | QR-1, QR-2 | 03–06 | done |
 | 08 | [Layout stability, paging pace and tile motion](./08-layout-stability-and-motion.md) | `widgets/product-catalog`, `shared/lib`, `src/app/styles` | FR-1, FR-2.2, FR-3.1, FR-4.4 | 03–07 | done |
+| 09 | [Fallback snapshot when Cloudflare blocks the upstream](./09-upstream-block-fallback.md) | `shared/api` | QR-4, FR-3.2 | 02 | in progress |

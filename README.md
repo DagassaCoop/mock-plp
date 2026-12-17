@@ -82,6 +82,8 @@ src/
 
 Fake Store has no offset parameter, which is why the BFF provides cursor pagination.
 
+Cloudflare in front of Fake Store answers server requests from some cloud hosts, including Vercel, with a bot challenge (a response with a `cf-mitigated` header). In that case the client serves a bundled snapshot of the same data (`src/shared/api/snapshot/`) and logs a warning. Any other upstream failure still returns 502.
+
 ### Rich grid
 
 ```
@@ -185,6 +187,7 @@ The full checklist is in [docs/DESIGN.md](docs/DESIGN.md) section 8.
 - On mobile the banner appears after hydration (below the fold), because its row depends on the browser's column count.
 - There are no automated tests (out of scope in the spec); checks are `tsc`, lint and build plus the manual checklist.
 - Fake Store has only 20 products, so `PAGE_SIZE` is 6 to make scrolling visible.
+- On Vercel the data usually comes from the bundled snapshot, because Cloudflare challenges requests from Vercel's servers. Fake Store data is static, so the page looks the same; product images still load live.
 - Add to cart is visual only.
 - The empty state cannot be reached with real data, because every category has products. It can be checked only with a dev mock.
 

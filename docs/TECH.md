@@ -66,6 +66,7 @@ Constraints that follow:
 - The upstream API has **no real pagination**, so our own Route Handler provides it (§3).
 - The category name contains a space and an apostrophe (`men's clothing`), so always `encodeURIComponent` it.
 - The upstream API may be slow or rate-limited, so cache upstream responses on the server.
+- Cloudflare in front of the API answers requests from cloud hosts (seen on Vercel) with a bot challenge: a non-JSON response with a `cf-mitigated` header. The client then serves a bundled snapshot (`src/shared/api/snapshot/`, taken 2026-12-17) instead of failing. Only that header triggers it; we never try to bypass the challenge (feature 09, D20).
 
 ## 3. API layer: custom Route Handler (BFF)
 
@@ -97,7 +98,7 @@ Behaviour:
   - `/products` or `/products/category/:name`, via a typed client with `next: { revalidate: 3600 }`, so most requests are served from cache.
   - Slicing happens in memory: `items = list.slice(cursor, cursor + limit)`.
 - **Stable order:** sort by `id`, so the pages of one filter never overlap (FR-3.2).
-- **Errors:** upstream failure returns `502 { error }`, and the client shows the error state with Retry.
+- **Errors:** upstream failure returns `502 { error }`, and the client shows the error state with Retry. A Cloudflare block (`cf-mitigated`) is not a failure: the snapshot is served (§2). Every upstream failure and fallback is logged on the server with the path and status.
 - **Thin route file:** `app/api/products/route.ts` only parses the request and returns the response. The logic is a pure server function in the `product` entity (§4).
 
 Categories come from the same typed client. They are fetched on the server in the page and passed down as props, so no extra endpoint is needed.
