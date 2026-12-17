@@ -9,9 +9,12 @@ export const productsKeys = {
   list: ({ category, limit }: ListParams) => ['products', 'list', { category, limit }] as const,
 };
 
-export async function fetchProductsPage(params: FetchParams): Promise<ProductsPage> {
-  void params;
-  return { items: [], total: 0, nextCursor: null };
+export async function fetchProductsPage({ category, limit, cursor, signal }: FetchParams): Promise<ProductsPage> {
+  const search = new URLSearchParams({ cursor: String(cursor), limit: String(limit) });
+  if (category) search.set('category', category);
+  const response = await fetch(`/api/products?${search.toString()}`, { signal });
+  if (!response.ok) throw new Error(`Products request failed with ${response.status}`);
+  return (await response.json()) as ProductsPage;
 }
 
 export function productsInfiniteOptions(params: ListParams) {
