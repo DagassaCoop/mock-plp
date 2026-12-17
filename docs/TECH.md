@@ -22,7 +22,7 @@ Requirements live in [SPEC.md](./SPEC.md); visual and accessibility rules in [DE
 Library APIs: check current docs (Context7) before writing code that uses them. Do not rely on memory.
 
 ### Library usage notes (checked in docs)
-- **Base UI:** import per component, for example `import { ToggleGroup } from '@base-ui/react/toggle-group'` and `import { Toggle } from '@base-ui/react/toggle'`. Style states with data attributes, for example Tailwind `data-pressed:bg-neutral-950` and `data-disabled:`.
+- **Base UI:** the shared `Button` (`@/shared/ui`) wraps Base UI `Button` (`@base-ui/react/button`), and the category filter uses `ToggleGroup` / `Toggle`. Import per component, for example `import { ToggleGroup } from '@base-ui/react/toggle-group'` and `import { Toggle } from '@base-ui/react/toggle'`. Style states with data attributes, for example Tailwind `data-pressed:bg-neutral-950` and `data-disabled:`.
 - **nuqs:**
   - Wrap the root layout in `<NuqsAdapter>` from `nuqs/adapters/next/app`.
   - Updates are **shallow by default**: the URL changes with no server round-trip, which is what we want because data is fetched on the client.
@@ -229,7 +229,7 @@ const [category, setCategory] = useQueryState('category', parseAsString.withOpti
 - A value not in the categories list is treated as "All".
 
 ### 4.6 Infinite scroll
-- `useInfiniteScroll` watches a sentinel element below the grid with an `IntersectionObserver`, using a `rootMargin` so the next page loads before the user reaches the bottom.
+- `useInfiniteScroll` watches a sentinel element below the grid with an `IntersectionObserver`, using a small `rootMargin` (`100px`), so the next 6 load only when the user scrolls to the end of the grid (feature 08).
 - It calls `fetchNextPage()` only when `hasNextPage && !isFetchingNextPage && !isError`.
 - It keeps `isIntersecting` in state and loads again while the sentinel stays visible, so a tall screen does not get stuck after the first page (feature 05).
 - `getNextPageParam: (last) => last.nextCursor ?? undefined`, so loading stops when `nextCursor` is `null` (FR-3.3).
@@ -260,9 +260,9 @@ type GridItem =
 5. **Responsive columns:**
    - One TS breakpoint table in `widgets/product-catalog/config/grid.ts`, using Tailwind's default breakpoints (`sm 40rem`, `md 48rem`, `lg 64rem`).
    - `useColumnCount()` reads the table with `matchMedia`.
-   - The grid sets `--columns` and uses `grid-cols-[repeat(var(--columns),minmax(0,1fr))]`, so the layout and the insert math always agree (FR-4.4).
+   - The grid layout uses the matching Tailwind classes `grid-cols-2 sm:grid-cols-3 lg:grid-cols-4` (`GRID_COLUMNS_CLASS` in the same config file), so the server HTML already has the right column count (D19, FR-4.4).
    - Rich items use `col-span-full`.
-   - SSR / first paint uses a default column count, corrected after mount (accepted small layout shift).
+   - `useColumnCount()` returns `null` on the server and during hydration; `buildGridItems` then adds no rich items, so a banner is never placed with a guessed column count and moved later.
 
 ### 4.8 UI states
 | State | Where | Behaviour |
@@ -327,7 +327,7 @@ npm run lint
 ## 7. Open questions / risks
 
 - **Short-list placement of rich blocks:** "at the end" (current choice) or hide?
-- **First-paint column mismatch:** acceptable for the scope.
+- **First-paint column mismatch:** solved by Tailwind column classes and deferring rich items until the client column count is known (D19).
 - **Fake Store API availability during the demo:** server cache plus error state with Retry.
 - **FSD import rules:** optionally enforce them with the `steiger` linter. Not required for the timebox.
 

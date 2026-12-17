@@ -1,6 +1,6 @@
 # 01. Project foundation
 
-Status: in progress (Wave 0)
+Status: done
 Spec: QR-2, QR-3 (enables everything else)
 Depends on: —
 Docs: TECH §1, §4.1–4.3, §5 · DESIGN §2–§5
@@ -139,9 +139,9 @@ src/shared/{lib/cn.ts, config/env.ts, config/pagination.ts, ui/*, lib/index.ts, 
 
 ## Done when
 
-- [ ] Dev, build and lint are clean.
-- [ ] The FSD folders exist, and the aliases resolve, including `@/app` → `src/app`.
-- [ ] Providers are mounted; tokens from DESIGN §3 work as utilities; light theme only.
-- [ ] `fakestoreapi.com` images are allowed in `next.config.ts`.
-- [ ] Every module from "Skeleton contracts" exists with its final signature; `/` renders the skeleton view.
-- [ ] `.claude/worktrees/` is ignored by git, tsc and ESLint.
+- [x] Dev, build and lint are clean.
+- [x] The FSD folders exist, and the aliases resolve, including `@/app` → `src/app`.
+- [x] Providers are mounted; tokens from DESIGN §3 work as utilities; light theme only.
+- [x] `fakestoreapi.com` images are allowed in `next.config.ts`.
+- [x] Every module from "Skeleton contracts" exists with its final signature; `/` renders the skeleton view.
+- [x] `.claude/worktrees/` is ignored by git, tsc and ESLint.

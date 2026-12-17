@@ -1,6 +1,6 @@
 # 05. Infinite scroll
 
-Status: planned
+Status: done (browser demo pending)
 Spec: FR-3.1, FR-3.2, FR-3.3, QR-4
 Depends on: 02, 03, 04
 Docs: TECH §4.4, §4.6 · DESIGN §7 (States), §8 (focus and announcements)
@@ -28,7 +28,7 @@ useInfiniteQuery({
 
 **`useInfiniteScroll`** (`shared/lib/useInfiniteScroll.ts`), a generic hook:
 ```ts
-useInfiniteScroll({ onLoadMore, enabled, rootMargin = '400px' }): RefCallback<Element>
+useInfiniteScroll({ onLoadMore, enabled, rootMargin = '100px' }): RefCallback<Element>
 ```
 - An `IntersectionObserver` watches a sentinel `<div>` placed after the grid.
 - **Important edge case:** on a tall screen, the first page may not fill the viewport. The sentinel then stays visible and the observer never fires again.
@@ -44,7 +44,7 @@ useInfiniteScroll({ onLoadMore, enabled, rootMargin = '400px' }): RefCallback<El
 
 **Filter interaction:**
 - A new category means a new query key, so it starts from page 0.
-- On a category change, scroll to the top of the grid (instant when reduced motion is on).
+- On a category change, scroll to the top of the grid only if the grid top is above the viewport (instant when reduced motion is on). Chips at the top of the page do not move the page (feature 08).
 - Switching back to a category restores its cached pages.
 
 **Focus safety:** new items are only appended after the existing ones, so the focused element never moves.

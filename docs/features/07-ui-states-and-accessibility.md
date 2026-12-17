@@ -1,6 +1,6 @@
 # 07. UI states and accessibility pass
 
-Status: planned
+Status: done (browser demo pending)
 Spec: QR-1, QR-2 (plus the DESIGN §8 accessibility checklist)
 Depends on: 03, 04, 05, 06
 Docs: TECH §4.8 · DESIGN §7 (States), §8, §9, §10
@@ -26,7 +26,7 @@ Earlier features used simple placeholders. This feature replaces them with share
 
 | State | Condition (TanStack Query) | UI |
 |---|---|---|
-| Initial loading | `isPending` | Skeleton tiles: `columns × 2`, same shape as a tile. Grid has `aria-busy="true"` |
+| Initial loading | `isPending` | Skeleton count line + `PAGE_SIZE` skeleton tiles, same shape as a tile (feature 08). Grid has `aria-busy="true"` |
 | Empty | `isSuccess && total === 0` | `StateMessage`: "No products found", "Try a different category.", **Clear filter** |
 | Error (initial) | `isError && !data` | `StateMessage` with a `danger` icon: "We couldn't load products." **Try again** calls `refetch()`. Has `role="alert"` |
 | Loading more | `isFetchingNextPage` | Spinner + "Loading more products…" below the grid |
