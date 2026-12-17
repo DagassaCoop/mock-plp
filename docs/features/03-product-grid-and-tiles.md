@@ -41,13 +41,13 @@ This feature shows the **first page** of products only. Filtering (04), more pag
 
 **`ProductGrid`** (`widgets/product-catalog/ui/ProductGrid.tsx`):
 - Renders `GridItem[]` (only the `product` kind at this stage) as `<ul role="list">` with `<li>` items.
-- Grid styles: `grid gap-3 md:gap-6 grid-cols-[repeat(var(--columns),minmax(0,1fr))]`, with `style={{ '--columns': columns }}`.
+- Grid styles: `grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4 lg:gap-6` (`GRID_COLUMNS_CLASS`, changed in feature 08 / D19).
 - The `GridItem` type and the `buildGridItems` function are created now, returning products only. Feature 06 extends them **without touching the grid component**.
 
 **`useColumnCount`** (`widgets/product-catalog/model/useColumnCount.ts`):
 - Reads the breakpoint table in `config/grid.ts`: `[{ minWidth: 1024, columns: 4 }, { minWidth: 640, columns: 3 }, { minWidth: 0, columns: 2 }]`.
 - Uses `matchMedia` and listens for changes.
-- On the server and on first paint it returns `2` (the mobile-first default).
+- On the server and during hydration it returns `null` (feature 08); rich items are added once the real column count is known.
 
 **`ProductCatalog`** (`widgets/product-catalog/ui/ProductCatalog.tsx`, `'use client'`):
 - Calls `useProductsInfiniteQuery(null)` and renders the first page.
@@ -60,7 +60,7 @@ This feature shows the **first page** of products only. Filtering (04), more pag
 
 | Need | Tool |
 |---|---|
-| Layout | CSS Grid via Tailwind v4 + CSS variable `--columns` |
+| Layout | CSS Grid via Tailwind v4 breakpoint classes |
 | Images | `next/image` (remote pattern from 01) |
 | Data | TanStack Query `useInfiniteQuery` (first page only here) |
 | Responsive columns | `matchMedia` hook + shared breakpoint table |

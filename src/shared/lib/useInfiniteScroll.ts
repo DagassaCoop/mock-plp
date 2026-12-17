@@ -12,7 +12,7 @@ type UseInfiniteScrollOptions = {
 export function useInfiniteScroll({
   onLoadMore,
   enabled,
-  rootMargin = '400px',
+  rootMargin = '100px',
 }: UseInfiniteScrollOptions): RefCallback<Element> {
   const [isIntersecting, setIsIntersecting] = useState(false);
   const [element, setElement] = useState<Element | null>(null);

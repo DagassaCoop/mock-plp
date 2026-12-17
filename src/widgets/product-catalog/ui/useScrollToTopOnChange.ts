@@ -11,7 +11,11 @@ export function useScrollToTopOnChange(target: RefObject<HTMLElement | null>, ke
       return;
     }
     previousKey.current = key;
+    const element = target.current;
+    if (!element || element.getBoundingClientRect().top >= 0) {
+      return;
+    }
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    target.current?.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
+    element.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
   }, [key, target]);
 }

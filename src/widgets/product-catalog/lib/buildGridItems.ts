@@ -5,23 +5,31 @@ import type { GridItem } from '../model/types';
 type BuildGridItemsParams = {
   products: ProductCard[];
   slots: RichContentSlot[];
-  columns: number;
+  columns: number | null;
   isComplete: boolean;
 };
+
+function toProductItem(product: ProductCard): GridItem {
+  return { kind: 'product', key: `product-${product.id}`, product };
+}
 
 function toRichItem(slot: RichContentSlot): GridItem {
   return { kind: 'rich', key: `rich-${slot.id}`, block: slot.block };
 }
 
 export function buildGridItems({ products, slots, columns, isComplete }: BuildGridItemsParams): GridItem[] {
+  if (columns === null) {
+    return products.map(toProductItem);
+  }
+  const rowSize = columns;
   const pending = slots
     .filter((slot) => slot.afterRow >= 1)
     .sort((a, b) => a.afterRow - b.afterRow)
-    .map((slot) => ({ slot, target: slot.afterRow * columns }));
+    .map((slot) => ({ slot, target: slot.afterRow * rowSize }));
 
   const items: GridItem[] = [];
   products.forEach((product, index) => {
-    items.push({ kind: 'product', key: `product-${product.id}`, product });
+    items.push(toProductItem(product));
     pending
       .filter(({ target }) => target === index + 1)
       .forEach(({ slot }) => items.push(toRichItem(slot)));

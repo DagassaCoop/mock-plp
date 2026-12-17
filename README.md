@@ -104,7 +104,7 @@ One breakpoint table, `GRID_BREAKPOINTS` in `src/widgets/product-catalog/config/
 | 640 px and up | 3 |
 | 1024 px and up | 4 |
 
-`useColumnCount()` reads the table with `matchMedia`. The grid sets `--columns` from the same value and uses `grid-cols-[repeat(var(--columns),minmax(0,1fr))]`, so the CSS layout and the insert math always agree.
+The grid layout uses the matching Tailwind classes (`grid-cols-2 sm:grid-cols-3 lg:grid-cols-4`), so the server HTML already has the right column count. `useColumnCount()` reads the same table with `matchMedia` for the insert math; until it is known in the browser, no rich blocks are inserted, so the banner never jumps after hydration.
 
 ## API
 
@@ -181,7 +181,8 @@ The full checklist is in [docs/DESIGN.md](docs/DESIGN.md) section 8.
 
 ## Trade-offs and known limitations
 
-- The first-paint column count uses a default and is corrected after mount, so a small layout shift is possible.
+- The breakpoints exist twice, as the TS table (insert math) and as Tailwind classes (layout); both live in `widgets/product-catalog/config/grid.ts`.
+- On mobile the banner appears after hydration (below the fold), because its row depends on the browser's column count.
 - There are no automated tests (out of scope in the spec); checks are `tsc`, lint and build plus the manual checklist.
 - Fake Store has only 20 products, so `PAGE_SIZE` is 6 to make scrolling visible.
 - Add to cart is visual only.

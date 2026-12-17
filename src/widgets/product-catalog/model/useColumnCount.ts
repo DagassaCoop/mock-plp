@@ -18,10 +18,10 @@ function getSnapshot(): number {
   return match ? match.columns : DEFAULT_COLUMNS;
 }
 
-function getServerSnapshot(): number {
-  return DEFAULT_COLUMNS;
+function getServerSnapshot(): number | null {
+  return null;
 }
 
-export function useColumnCount(): number {
-  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+export function useColumnCount(): number | null {
+  return useSyncExternalStore<number | null>(subscribe, getSnapshot, getServerSnapshot);
 }

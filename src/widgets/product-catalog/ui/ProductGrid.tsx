@@ -1,33 +1,28 @@
-import type { CSSProperties } from 'react';
 import { ProductTile } from '@/entities/product';
 import { RichBlockRenderer } from '@/entities/rich-content';
 import { AddToCartButton } from '@/features/add-to-cart';
+import { GRID_COLUMNS_CLASS } from '../config/grid';
 import type { GridItem } from '../model/types';
 
 type ProductGridProps = {
   items: GridItem[];
-  columns: number;
-  busy?: boolean;
+  eagerCount: number;
 };
 
-export function ProductGrid({ items, columns, busy }: ProductGridProps) {
-  const style: CSSProperties & { '--columns': number } = { '--columns': columns };
-
+export function ProductGrid({ items, eagerCount }: ProductGridProps) {
   return (
     <ul
       id="products"
       tabIndex={-1}
       role="list"
-      aria-busy={busy}
-      style={style}
-      className="grid grid-cols-[repeat(var(--columns),minmax(0,1fr))] gap-3 outline-none md:gap-4 lg:gap-6"
+      className={`grid ${GRID_COLUMNS_CLASS} gap-3 outline-none md:gap-4 lg:gap-6`}
     >
       {items.map((item, index) =>
         item.kind === 'product' ? (
-          <li key={item.key} className="h-full">
+          <li key={item.key} className="h-full motion-safe:animate-tile-in">
             <ProductTile
               product={item.product}
-              priority={index < columns}
+              priority={index < eagerCount}
               actions={<AddToCartButton productTitle={item.product.title} />}
             />
           </li>
