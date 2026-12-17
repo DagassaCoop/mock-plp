@@ -11,7 +11,7 @@ type CategoryFilterProps = { categories: Category[] };
 const ALL_VALUE = '';
 
 const chipClasses =
-  'inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-border-strong px-4 text-sm font-medium text-fg transition-colors duration-150 hover:bg-surface-muted data-pressed:border-primary data-pressed:bg-primary data-pressed:text-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
+  'inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-border-strong px-4 text-sm font-medium text-fg transition-colors duration-150 hover:bg-surface-muted data-pressed:border-primary data-pressed:bg-primary data-pressed:text-on-primary data-pressed:hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
 
 function CheckIcon() {
   return (
