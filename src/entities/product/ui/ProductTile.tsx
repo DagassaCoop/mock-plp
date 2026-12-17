@@ -23,7 +23,8 @@ export function ProductTile({ product, actions, priority = false }: ProductTileP
           alt={product.title}
           fill
           sizes="(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"
-          priority={priority}
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : 'auto'}
           className="object-contain p-4"
         />
       </div>

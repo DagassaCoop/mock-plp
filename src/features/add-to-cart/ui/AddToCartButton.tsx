@@ -45,7 +45,6 @@ export function AddToCartButton({ productTitle }: AddToCartButtonProps) {
   return (
     <Button
       className={added ? 'w-full bg-success! hover:bg-success!' : 'w-full'}
-      aria-label={`Add ${productTitle} to cart`}
       onClick={handleClick}
     >
       {added ? (
@@ -56,6 +55,7 @@ export function AddToCartButton({ productTitle }: AddToCartButtonProps) {
       ) : (
         'Add to cart'
       )}
+      <span className="sr-only">: {productTitle}</span>
     </Button>
   );
 }
