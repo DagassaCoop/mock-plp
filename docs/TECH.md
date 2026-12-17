@@ -22,7 +22,7 @@ Requirements live in [SPEC.md](./SPEC.md); visual and accessibility rules in [DE
 Library APIs: check current docs (Context7) before writing code that uses them. Do not rely on memory.
 
 ### Library usage notes (checked in docs)
-- **Base UI:** import per component, for example `import { ToggleGroup } from '@base-ui/react/toggle-group'` and `import { Toggle } from '@base-ui/react/toggle'`. Style states with data attributes, for example Tailwind `data-pressed:bg-neutral-950` and `data-disabled:`.
+- **Base UI:** the shared `Button` (`@/shared/ui`) wraps Base UI `Button` (`@base-ui/react/button`), and the category filter uses `ToggleGroup` / `Toggle`. Import per component, for example `import { ToggleGroup } from '@base-ui/react/toggle-group'` and `import { Toggle } from '@base-ui/react/toggle'`. Style states with data attributes, for example Tailwind `data-pressed:bg-neutral-950` and `data-disabled:`.
 - **nuqs:**
   - Wrap the root layout in `<NuqsAdapter>` from `nuqs/adapters/next/app`.
   - Updates are **shallow by default**: the URL changes with no server round-trip, which is what we want because data is fetched on the client.

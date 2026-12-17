@@ -118,7 +118,7 @@ Rules:
 
 ### Add to Cart button (`features/add-to-cart`)
 - Full width inside the tile; `primary` fill with `on-primary` text; minimum height **44 px**.
-- Accessible name includes the product: visible text "Add to cart", plus `aria-label="Add {title} to cart"`.
+- Accessible name includes the product and starts with the visible text (WCAG 2.5.3 Label in Name): visible "Add to cart" followed by visually hidden ": {title}", so the name is "Add to cart: {title}". No `aria-label`.
 - The button has no cart logic. On click it shows a short "Added" state (≈1.5 s, with a check icon and `success` colour) and announces it through a polite live region. The user gets feedback, but no state is stored.
 
 ### Category filter (`features/filter-by-category`)

@@ -36,7 +36,7 @@ Listed in build order. Work runs in parallel waves (TECH §8): Wave 0 = 01 + ske
 | # | Feature | FSD slices | Spec | Depends on | Status |
 |---|---|---|---|---|---|
 | 01 | [Project foundation](./01-project-foundation.md) | root `app/`, `src/app`, `src/shared` | QR-2, QR-3 | — | done |
-| 02 | [Products API (Route Handler)](./02-products-api.md) | `shared/api`, `entities/product`, `entities/category`, `app/api/products` | FR-3.2, FR-3.3, QR-4 | 01 | planned |
+| 02 | [Products API (Route Handler)](./02-products-api.md) | `shared/api`, `entities/product`, `entities/category`, `app/api/products` | FR-3.2, FR-3.3, QR-4 | 01 | done |
 | 03 | [Product grid and tiles](./03-product-grid-and-tiles.md) | `entities/product`, `features/add-to-cart`, `widgets/product-catalog`, `views/product-listing` | FR-1 | 01, 02 | planned |
 | 04 | [Category filter](./04-category-filter.md) | `features/filter-by-category` | FR-2 | 02, 03 | planned |
 | 05 | [Infinite scroll](./05-infinite-scroll.md) | `shared/lib`, `entities/product`, `widgets/product-catalog` | FR-3 | 02–04 | planned |

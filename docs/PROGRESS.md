@@ -7,7 +7,7 @@ Timebox: 45 min target / 60 min max (including demo).
 
 - [x] M0. Project context docs (SPEC, TECH, DESIGN, PROGRESS, features/)
 - [x] M1. [01 Project foundation](./features/01-project-foundation.md)
-- [ ] M2. [02 Products API (Route Handler)](./features/02-products-api.md)
+- [x] M2. [02 Products API (Route Handler)](./features/02-products-api.md)
 - [ ] M3. [03 Product grid and tiles](./features/03-product-grid-and-tiles.md)
 - [ ] M4. [04 Category filter](./features/04-category-filter.md)
 - [ ] M5. [05 Infinite scroll](./features/05-infinite-scroll.md)
@@ -44,6 +44,8 @@ Timebox: 45 min target / 60 min max (including demo).
 | D13 | Wave 0 builds a working skeleton of every module with final signatures | Tracks compile and run against fixed contracts; the app renders end to end from the start |
 | D14 | `PAGE_SIZE` / `MAX_PAGE_SIZE` live in `shared/config/pagination.ts` | Used by both the Route Handler and the entity query; an entity must not import a widget |
 | D15 | `@/shared/api` exports only `getQueryClient` (client-safe); the upstream client is in `@/shared/api/server` | `Providers` imports `getQueryClient` in the browser; it must not pull in `server-only` code (follows TECH §4.9) |
+| D17 | The shared UI kit is built on Base UI where a primitive exists (`Button` wraps Base UI `Button`; the filter uses `ToggleGroup`) | Consistent accessible behaviour; Base UI has no skeleton, spinner or message primitives, so those stay plain |
+| D18 | Add to cart name = visible text + visually hidden ": {title}" instead of `aria-label="Add {title} to cart"` | WCAG 2.5.3 Label in Name; DESIGN §7 updated |
 | D16 | First page prefetched in the Server Component and hydrated into TanStack Query; afterwards only the client fetches (TECH §4.9) | Products in the first HTML with no client request; filter and scroll stay client-side and shallow |
 
 ## Session log
@@ -57,6 +59,7 @@ Timebox: 45 min target / 60 min max (including demo).
 - 2026-12-17: Session 1 (`session/2026-12-17-plp`). Planned parallel waves (TECH §8); D11–D15 (the SSR prefetch decision renumbered to D16). Merging tracks is the tech lead's job; Wave 0 builds working skeletons instead of throwing stubs.
 
 - 2026-12-17: Wave 0 done (base `331866d`): scaffold, shared/ui, query client, typed skeletons and public APIs for all slices; tsc, lint, build pass. Wave 1 tracks A/B/C started in parallel worktrees.
+- 2026-12-17: Wave 1: tracks A (data) and C (grid, filter) reviewed and merged (`a719610`, `68c7a7d`); track B sent back for two fixes (Next 16 image loading, label in name). Shared `Button` moved onto Base UI (`d4182c3`).
 
 ## Known issues / follow-ups
 
