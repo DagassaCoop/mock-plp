@@ -1,4 +1,5 @@
 import 'server-only';
+import { FAKE_STORE_BASE_URL, REVALIDATE_SECONDS } from '@/shared/config';
 
 export type FakeStoreProduct = {
   id: number;
@@ -20,15 +21,31 @@ export class UpstreamError extends Error {
   }
 }
 
-export async function fetchAllProducts(): Promise<FakeStoreProduct[]> {
-  return [];
+async function fetchUpstream<T>(path: string): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(`${FAKE_STORE_BASE_URL}${path}`, { next: { revalidate: REVALIDATE_SECONDS } });
+  } catch {
+    throw new UpstreamError('Fake Store API unreachable', 502);
+  }
+  if (!response.ok) {
+    throw new UpstreamError(`Fake Store API responded with ${response.status}`, response.status);
+  }
+  try {
+    return (await response.json()) as T;
+  } catch {
+    throw new UpstreamError('Fake Store API returned invalid JSON', 502);
+  }
 }
 
-export async function fetchProductsByCategory(name: string): Promise<FakeStoreProduct[]> {
-  void name;
-  return [];
+export function fetchAllProducts(): Promise<FakeStoreProduct[]> {
+  return fetchUpstream<FakeStoreProduct[]>('/products');
 }
 
-export async function fetchCategories(): Promise<string[]> {
-  return [];
+export function fetchProductsByCategory(name: string): Promise<FakeStoreProduct[]> {
+  return fetchUpstream<FakeStoreProduct[]>(`/products/category/${encodeURIComponent(name)}`);
+}
+
+export function fetchCategories(): Promise<string[]> {
+  return fetchUpstream<string[]>('/products/categories');
 }
